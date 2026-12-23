@@ -2,3 +2,4 @@ langchain==1.7.1
 langchain-google-genai==4.6.1
 langchain-tavily==0.2.18
 python-dotenv==1.2.4
+streamlit==1.69.0
