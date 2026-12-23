@@ -1,26 +1,9 @@
 from dotenv import load_dotenv
 load_dotenv()
 
-from agent import agent
+from agent import agent, stream_agent_response
 
-try:
-    for response_chunk in agent.stream(
-        {
-            "messages":[
-                {
-                    "role": "user",
-                    "content":"What is the latest stock price of nvidia? what's the latest news?"
-                }
-            ]
-        },
-        stream_mode="messages",
-        version="v2"
-    ):
-        if response_chunk["type"] == "messages":
-            # print(response_chunk, end="\n===============\n")
-            output = response_chunk["data"][0].content
-            if isinstance(output, list) and output:
-                print(output[0]["text"],'')
+user_query = "What's the latest news in Kerala?"
 
-except Exception as e:
-    print(e)
+for chunk in stream_agent_response(agent, user_query):
+    print(chunk, end='', flush=True)
