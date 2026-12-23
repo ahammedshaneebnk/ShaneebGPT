@@ -2,20 +2,19 @@ from langchain.agents import create_agent
 
 from model import model
 
-agent = create_agent(model=model)
+from tools import tavily_search_tool
 
-for response_chunk in agent.stream(
+agent = create_agent(model=model, tools=[tavily_search_tool])
+
+response = agent.invoke(
     {
         "messages":[
             {
                 "role": "user",
-                "content":"generate a 100 words summary of AI"
+                "content":"What is the latest news in Kerala? please summarize in 5 bullet points."
             }
         ]
     },
-    stream_mode="messages",
-    version="v2"
-):
-    if response_chunk["type"] == "messages":
-        if l:=response_chunk["data"][0].content:
-            print(l[0]["text"],end='')
+)
+
+print(response["messages"][-1].content[0]["text"])
