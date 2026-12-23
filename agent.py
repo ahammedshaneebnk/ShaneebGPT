@@ -25,7 +25,7 @@ def stream_agent_response(agent, user_input):
         version="v2"
     ):
         if response_chunk["type"] == "messages":
-            # print(response_chunk, end="\n===============\n")
+            # yield response_chunk
             output = response_chunk["data"][0].content
             if isinstance(output, list) and output:
                 yield output[0]["text"]

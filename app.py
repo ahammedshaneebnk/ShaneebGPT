@@ -11,6 +11,7 @@ user_input = st.text_input(label="User Query")
 
 if user_input:
     try:
-        st.write_stream(stream_agent_response(agent, user_input))
+        with st.spinner():
+            st.write_stream(stream_agent_response(agent, user_input))
     except Exception as e:
         st.error(f"Sorry, something went wrong! {e}")
