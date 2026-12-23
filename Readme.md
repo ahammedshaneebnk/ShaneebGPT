@@ -16,3 +16,6 @@ python 3.12.10
 
 ## Sample Screenshot
 ![Screen Shot](screenshots/qa_agent_tools_ui.png)
+
+## Sample Trace
+![Trace](screenshots/qa_agent_tools_traces.png)
