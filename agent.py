@@ -11,15 +11,10 @@ agent = create_agent(model=model,
                      tools=[tavily_search_tool, get_stock_price],
                      system_prompt=f"Today's date: {date.today().strftime("%B %d, %Y")}")
 
-def stream_agent_response(agent, user_input):
+def stream_agent_response(agent, messages:list):
     for response_chunk in agent.stream(
         {
-            "messages":[
-                {
-                    "role": "user",
-                    "content":user_input
-                }
-            ]
+            "messages":messages
         },
         stream_mode="messages",
         version="v2"
