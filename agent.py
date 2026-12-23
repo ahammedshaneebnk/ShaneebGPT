@@ -6,7 +6,7 @@ from tools import tavily_search_tool
 
 agent = create_agent(model=model, tools=[tavily_search_tool])
 
-response = agent.invoke(
+for response_chunk in agent.stream(
     {
         "messages":[
             {
@@ -15,6 +15,10 @@ response = agent.invoke(
             }
         ]
     },
-)
-
-print(response["messages"][-1].content[0]["text"])
+    stream_mode="messages",
+    version="v2"
+):
+    if response_chunk["type"] == "messages":
+        output = response_chunk["data"][0].content
+        if isinstance(output, list) and output:
+            print(output[0]["text"],'')
