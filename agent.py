@@ -1,10 +1,6 @@
-from dotenv import load_dotenv
-
 from langchain.agents import create_agent
 
 from model import model
-
-load_dotenv()
 
 agent = create_agent(model=model)
 
