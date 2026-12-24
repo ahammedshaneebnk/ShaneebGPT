@@ -3,29 +3,26 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import streamlit as st
-from agent import agent, stream_agent_response
-
-from langchain_core.messages import AIMessage, HumanMessage
+from agent import agent, stream_agent_response, get_chat_history
 
 st.title("ShaneebGPT")
 
-if 'chat_history' not in st.session_state:
-    st.session_state.chat_history = []
+if 'thread_id' not in st.session_state:
+    st.session_state.thread_id = "thread-1"
 else:
-    for msg in st.session_state.chat_history:
-        role = "user" if isinstance(msg, HumanMessage) else "assistant"
-        with st.chat_message(role):
-            st.write(msg.content)
+    chat_history = get_chat_history(agent, st.session_state.thread_id)
+    for msg in chat_history:
+        with st.chat_message(msg["role"]):
+            st.write(msg["content"])
 
 user_input = st.chat_input("User query")
 
 if user_input:
     try:
-        st.session_state.chat_history.append(HumanMessage(user_input))
-        with st.chat_message("user"):
+        with st.chat_message("human"):
             st.write(user_input)
-        with st.chat_message("assistant"):
+        with st.chat_message("ai"):
             with st.spinner():
-                st.session_state.chat_history.append(AIMessage(st.write_stream(stream_agent_response(agent, st.session_state.chat_history))))
+                st.write_stream(stream_agent_response(agent, user_input, st.session_state.thread_id))
     except Exception as e:
         st.error(f"Sorry, something went wrong! {e}")
