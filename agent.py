@@ -1,5 +1,4 @@
 from langchain.agents import create_agent
-from langgraph.checkpoint.memory import InMemorySaver
 from langchain.messages import HumanMessage
 
 from model import model
@@ -9,10 +8,12 @@ from tools.twelvedata_stock_price_tool import get_stock_price
 
 from datetime import date
 
+from db import sqlite_checkpointer
+
 agent = create_agent(model=model,
                      tools=[tavily_search_tool, get_stock_price],
                      system_prompt=f"Today's date: {date.today().strftime("%B %d, %Y")}",
-                     checkpointer=InMemorySaver())
+                     checkpointer=sqlite_checkpointer)
 
 def stream_agent_response(agent, user_msg:str, thread_id):
     for response_chunk in agent.stream(
@@ -44,3 +45,9 @@ def get_chat_history(agent, thread_id):
             if msg_dict["content"] and (msg_dict["role"] == "human" or msg_dict["role"] == "ai"):
                 chat_history.append(msg_dict)
     return chat_history
+
+def get_first_msg(agent, thread_id):
+    chat_history = get_chat_history(agent, thread_id)
+    if chat_history == []:
+        return None
+    return chat_history[0]["content"]
