@@ -15,7 +15,7 @@ python 3.12.10
 `python -m streamlit run app.py`
 
 ## Sample Screenshot
-![Screen Shot](screenshots/qa_agent_tools_ui.png)
+![Screen Shot](screenshots/chat_agent_threads_ui.png)
 
 ## Sample Trace
-![Trace](screenshots/qa_agent_tools_traces.png)
+![Trace](screenshots/chat_agent_threads_traces.png)
